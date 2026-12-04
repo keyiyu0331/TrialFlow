@@ -11,6 +11,9 @@
     "includes": [
       "**",
       "!.next",
+      "!.next-e2e",
+      "!playwright-report",
+      "!test-results",
       "!node_modules",
       "!tsconfig.tsbuildinfo",
       "!next-env.d.ts",
@@ -26,6 +29,7 @@
   },
   "linter": {
     "enabled": true,
+    "domains": { "playwright": "none" },
     "rules": {
       "preset": "recommended",
       "a11y": {
@@ -43,6 +47,12 @@
       "complexity": { "noImportantStyles": "warn" }
     }
   },
+  "overrides": [
+    {
+      "includes": ["e2e/**", "playwright.config.ts"],
+      "linter": { "domains": { "playwright": "recommended" } }
+    }
+  ],
   "css": {
     "formatter": { "enabled": false }
   },

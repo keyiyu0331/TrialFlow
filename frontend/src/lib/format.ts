@@ -11,9 +11,13 @@ export function dayNumber(iso: string): number {
   return Math.round(parseDay(iso).getTime() / MS_PER_DAY);
 }
 
-/** Today as YYYY-MM-DD (server date; the API measures "today" on the same machine). */
-export function todayIso(): string {
-  return new Date().toISOString().slice(0, 10);
+/**
+ * Today as YYYY-MM-DD in local time, matching the API's `date.today()` on the same machine.
+ * Not `toISOString()`: that is the UTC day, a day ahead every evening west of UTC.
+ */
+export function todayIso(now = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
 export function fmtDate(iso: string | null | undefined, withYear = false): string {

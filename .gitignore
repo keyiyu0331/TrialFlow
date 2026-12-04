@@ -18,6 +18,9 @@ venv/
 node_modules/
 .next/
 *.tsbuildinfo
+.next-e2e/
+playwright-report/
+test-results/
 
 # OS / editor
 .DS_Store

@@ -15,6 +15,12 @@ PORT="${E2E_API_PORT:-8010}"
 PYTHON="${PYTHON:-$ROOT/.venv/bin/python}"
 export DATABASE_URL="sqlite:///e2e.db"
 
+# Real Claude calls cost money and answer differently each run: use the rule-based fallback
+# unless the run opts in with E2E_REAL_ASSISTANT=1 (and ANTHROPIC_API_KEY is set).
+if [ -z "${E2E_REAL_ASSISTANT:-}" ]; then
+  unset ANTHROPIC_API_KEY
+fi
+
 rm -f e2e.db
 "$PYTHON" scripts/import_registry.py
 "$PYTHON" scripts/seed.py --reset --as-of "$(date +%F)"

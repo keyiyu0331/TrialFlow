@@ -3,16 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { type Milestone, type MilestoneStatus, updateMilestone } from "@/lib/api";
-import { DELAY_SHORT, fmtDate, plural, roleLabel, STATUS_LABEL } from "@/lib/format";
+import { DELAY_SHORT, fmtDate, plural, roleLabel, STATUS_LABEL, todayIso } from "@/lib/format";
 import { useMe } from "./SessionProvider";
 
 const STATUSES = Object.keys(STATUS_LABEL) as MilestoneStatus[];
-
-/** Today as YYYY-MM-DD in local time: a new due date can't be in the past. */
-function todayIso(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
 
 export function Editor({ m, onDone }: { m: Milestone; onDone: () => void }) {
   const router = useRouter();
@@ -74,6 +68,7 @@ export function Editor({ m, onDone }: { m: Milestone; onDone: () => void }) {
       {canMoveDue && (
         <label>
           <span className="label">{isGreenLight ? "Due date (target go-live)" : "Due date"}</span>
+          {/* A new due date can't be in the past. */}
           <input type="date" value={due} min={todayIso()} onChange={(e) => setDue(e.target.value)} />
         </label>
       )}

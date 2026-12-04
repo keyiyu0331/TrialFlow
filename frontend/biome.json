@@ -50,7 +50,10 @@
   "overrides": [
     {
       "includes": ["e2e/**", "playwright.config.ts"],
-      "linter": { "domains": { "playwright": "recommended" } }
+      "linter": {
+        "domains": { "playwright": "recommended" },
+        "rules": { "performance": { "useDomNodeTextContent": "off" } }
+      }
     }
   ],
   "css": {
